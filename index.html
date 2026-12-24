@@ -29,12 +29,17 @@
                 <img src="assets/img/logo.png" width="113" height="60" alt="Christ">
             </a>
             <div class="account">
-                <button data-open="account">My Account</button>
-                <button data-open="wishlist">Wishlist<span data-wishlist-count></span></button>
-                <button class="cart-button" data-open="cart" aria-label="Open cart">
+                <button id="account-button" aria-haspopup="dialog">My Account</button>
+                <a href="wishlist.html">Wishlist<span data-wishlist-count></span></a>
+                <button class="cart-button" aria-label="Open cart" aria-expanded="false" aria-controls="mini-cart">
                     <span class="icon" aria-hidden="true">&#xf07a;</span>
                     <span data-cart-count>0</span>
                 </button>
+                <section id="mini-cart" aria-label="Shopping cart" inert>
+                    <ul></ul>
+                    <p>Total <span></span></p>
+                    <a href="cart.html">Check out</a>
+                </section>
             </div>
         </div>
         <div id="navigation">
@@ -51,8 +56,8 @@
                         <button aria-expanded="false" aria-controls="page-links">Pages</button>
                         <div id="page-links" hidden>
                             <a href="product-details.html">Product Details</a>
-                            <button data-open="cart">Cart</button>
-                            <button data-open="wishlist">Wishlist</button>
+                            <a href="cart.html">Cart</a>
+                            <a href="wishlist.html">Wishlist</a>
                         </div>
                     </div>
                     <a href="index.html#blog">Blog</a>
@@ -326,35 +331,24 @@
     </footer>
     <a class="back-top icon" href="#top" aria-label="Back to top" hidden>&#xf106;</a>
 
-    <dialog class="list-dialog" aria-labelledby="list-title">
-        <div class="dialog-header">
-            <h2 id="list-title">Cart</h2>
-            <button class="close-dialog" aria-label="Close">&times;</button>
-        </div>
-        <div class="list-body"></div>
-        <p class="list-total"></p>
-        <div class="dialog-links">
-            <a class="button" href="shop.html">Shop</a>
-            <button data-open="wishlist">Wishlist</button>
-            <button data-open="cart">Cart</button>
-        </div>
-        <p class="list-notice" role="status"></p>
+    <dialog id="account-dialog" aria-labelledby="account-title">
+        <form method="dialog">
+            <button aria-label="Close">&times;</button>
+            <h2 id="account-title">My Account</h2>
+        </form>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
     </dialog>
-    <template id="list-row">
-        <article class="list-item">
-            <img width="68" height="81" alt="">
+
+    <template id="mini-item">
+        <li>
+            <a><img width="65" height="78" alt=""></a>
             <div>
-                <h3><a></a></h3>
+                <a></a>
                 <p></p>
-                <div class="item-buttons">
-                    <button data-minus aria-label="Decrease quantity">−</button>
-                    <span></span>
-                    <button data-plus aria-label="Increase quantity">+</button>
-                    <button data-move>Add to cart</button>
-                </div>
             </div>
             <button class="icon remove" aria-label="Remove">&#xf014;</button>
-        </article>
+        </li>
     </template>
     <div class="toast" role="status"></div>
 </body>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | Christ Christmas Gift Shop</title>
+    <link rel="icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script defer src="assets/js/components/navbar.js"></script>
+    <script defer src="assets/js/products.js"></script>
+    <script defer src="assets/js/utils/helpers.js"></script>
+    <script defer src="assets/js/lists.js"></script>
+    <script defer src="assets/js/components/modal.js"></script>
+    <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/pages/saved-products.js"></script>
+</head>
+<body id="top">
+    <header id="site-header">
+        <div id="top-bar" class="container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><span class="icon" aria-hidden="true">&#xf09a;</span></a>
+                <a href="https://twitter.com/" aria-label="Twitter"><span class="icon" aria-hidden="true">&#xf099;</span></a>
+                <a href="https://www.linkedin.com/" aria-label="LinkedIn"><span class="icon" aria-hidden="true">&#xf0e1;</span></a>
+                <a href="https://www.instagram.com/" aria-label="Instagram"><span class="icon" aria-hidden="true">&#xf16d;</span></a>
+                <a href="https://www.pinterest.com/" aria-label="Pinterest"><span class="icon" aria-hidden="true">&#xf231;</span></a>
+            </div>
+            <a href="index.html" aria-label="Christ home">
+                <img src="assets/img/logo.png" width="113" height="60" alt="Christ">
+            </a>
+            <div class="account">
+                <button id="account-button" aria-haspopup="dialog">My Account</button>
+                <a href="wishlist.html">Wishlist<span data-wishlist-count></span></a>
+                <button class="cart-button" aria-label="Open cart" aria-expanded="false" aria-controls="mini-cart">
+                    <span class="icon" aria-hidden="true">&#xf07a;</span>
+                    <span data-cart-count>0</span>
+                </button>
+                <section id="mini-cart" aria-label="Shopping cart" inert>
+                    <ul></ul>
+                    <p>Total <span></span></p>
+                    <a href="cart.html">Check out</a>
+                </section>
+            </div>
+        </div>
+        <div id="navigation">
+            <div id="nav-bar" class="container">
+                <a class="small-logo" href="index.html"><img src="assets/img/logo.png" width="80" alt="Christ"></a>
+                <button class="menu-toggle" aria-controls="menu" aria-expanded="false">
+                    <span class="icon" aria-hidden="true">&#xf0c9;</span> Menu
+                </button>
+                <nav id="menu" aria-label="Main">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="index.html#about">About</a>
+                    <div class="pages">
+                        <button aria-expanded="false" aria-controls="page-links" class="current">Pages</button>
+                        <div id="page-links" hidden>
+                            <a href="product-details.html">Product Details</a>
+                            <a href="cart.html">Cart</a>
+                            <a href="wishlist.html">Wishlist</a>
+                        </div>
+                    </div>
+                    <a href="index.html#blog">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <button class="search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="search">
+                    <span class="search-icon" aria-hidden="true"></span>
+                </button>
+                <form role="search" id="search" action="shop.html" inert>
+                    <input name="q" type="search" placeholder="Search..." aria-label="Product name" required>
+                    <button aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div id="page-banner">
+            <h1>Wishlist</h1>
+        </div>
+        <section id="wishlist" class="container" aria-label="Wishlist">
+            <p class="empty-list" hidden>Your wishlist is empty. <a href="shop.html">Continue shopping</a></p>
+            <table aria-label="Wishlist products">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Image</th>
+                        <th scope="col">Product name</th>
+                        <th scope="col">Stock status</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Add to cart</th>
+                        <th scope="col">Remove</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <template id="product-row">
+                <tr>
+                    <td class="row-number"></td>
+                    <td class="row-image"><a><img width="100" height="119" alt=""></a></td>
+                    <td class="row-title"><a></a></td>
+                    <td class="stock" data-label="Stock status">In stock</td>
+                    <td class="unit-price" data-label="Price"></td>
+                    <td><button class="button" data-move>Add to cart</button></td>
+                    <td class="row-remove"><button class="icon remove" aria-label="Remove">&#xf014;</button></td>
+                </tr>
+            </template>
+        </section>
+    </main>
+
+    <footer id="site-footer">
+        <div id="footer-content" class="container">
+            <section id="about">
+                <h2><img src="assets/img/footer-logo.png" alt="Christ" width="113" height="60"></h2>
+                <p>Christ is a Christmas gift shop for the whole family. Find festive candles, decorations and little surprises to put under the tree.</p>
+            </section>
+            <section id="information">
+                <h2>Information</h2>
+                <ul>
+                    <li><a href="index.html#about">About us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="index.html#reviews">Customer reviews</a></li>
+                    <li><a href="index.html#blog">Christmas blog</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </section>
+            <section id="categories">
+                <h2>Categories</h2>
+                <ul>
+                    <li><a href="shop.html?q=cap">Costumes</a></li>
+                    <li><a href="shop.html?q=candle">Candles</a></li>
+                    <li><a href="shop.html?q=tree">Christmas Trees</a></li>
+                    <li><a href="shop.html?q=doll">Dolls</a></li>
+                    <li><a href="shop.html">Decorations</a></li>
+                </ul>
+            </section>
+            <section id="footer-contact">
+                <h2>Contact Us</h2>
+                <address>
+                    <p><strong>Address</strong> House 09, Road 3, Dhaka</p>
+                    <p><strong>Phone</strong> <a href="tel:+9985478565">+99 854 785 65</a></p>
+                    <p><strong>Fax</strong> +55 784 7585</p>
+                    <p><strong>Email</strong> <a href="mailto:christ@email.com">christ@email.com</a></p>
+                </address>
+            </section>
+        </div>
+        <p class="container copyright">Powered by <a href="https://hastech.company/">HasTech</a>.</p>
+    </footer>
+    <a class="back-top icon" href="#top" aria-label="Back to top" hidden>&#xf106;</a>
+
+    <dialog id="account-dialog" aria-labelledby="account-title">
+        <form method="dialog">
+            <button aria-label="Close">&times;</button>
+            <h2 id="account-title">My Account</h2>
+        </form>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+    </dialog>
+
+    <template id="mini-item">
+        <li>
+            <a><img width="65" height="78" alt=""></a>
+            <div>
+                <a></a>
+                <p></p>
+            </div>
+            <button class="icon remove" aria-label="Remove">&#xf014;</button>
+        </li>
+    </template>
+    <div class="toast" role="status"></div>
+</body>
+</html>
