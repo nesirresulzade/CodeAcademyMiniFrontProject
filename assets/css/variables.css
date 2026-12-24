@@ -1,0 +1,10 @@
+:root {
+    --paper: #eff2f5;
+    --shade: #e5e9ee;
+    --ink: #4d4d4d;
+    --text: #707070;
+    --red: #e11515;
+    --green: #83a931;
+    --gap: 24px;
+    --section-space: clamp(60px, 10vw, 120px);
+}

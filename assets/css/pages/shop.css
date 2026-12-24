@@ -1,0 +1,36 @@
+.catalog {
+    padding-block: var(--section-space);
+}
+
+.search-result {
+    overflow-wrap: anywhere;
+    margin-bottom: 36px;
+    font-size: 18px;
+}
+
+.search-result a {
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.product-links {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 70px;
+}
+
+.product-links a {
+    width: 26px;
+    line-height: 26px;
+    text-align: center;
+}
+
+.product-links a:first-child {
+    background: #dce2ea;
+}
+
+.product-links a:is(:hover, :last-child) {
+    background: var(--ink);
+    color: white;
+}

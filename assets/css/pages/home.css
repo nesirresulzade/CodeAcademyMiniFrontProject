@@ -1,0 +1,254 @@
+.hero {
+    position: relative;
+    background: #392c26 url("../../img/hero/1.jpg") center / cover;
+    color: white;
+    text-align: center;
+    padding: 200px 0;
+}
+
+.hero.second-slide {
+    background-image: url("../../img/hero/2.jpg");
+}
+
+.hero-content {
+    width: min(890px, 100% - 48px);
+    margin: auto;
+}
+
+.hero strong {
+    font-size: clamp(24px, 5vw, 50px);
+    line-height: 1;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 10vw, 100px);
+    line-height: 1;
+    margin: 3px 0 14px;
+    color: white;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 32px;
+    margin-bottom: 31px;
+}
+
+.hero a {
+    font-size: 15px;
+    padding: 10px 35px;
+    letter-spacing: 1.5px;
+    border-radius: 10px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dots button {
+    width: 20px;
+    height: 20px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+    background: currentColor content-box;
+}
+
+.dots button:is(:hover, [aria-pressed="true"]) {
+    border-color: currentColor;
+    color: inherit;
+}
+
+.hero .dots {
+    position: absolute;
+    inset: auto 0 32px;
+}
+
+.hero .dots button {
+    border-color: white;
+}
+
+.hero .dots button[aria-pressed="false"]:not(:hover) {
+    background: transparent;
+}
+
+.offers, .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+}
+
+.offers {
+    padding-top: var(--section-space);
+}
+
+.offer {
+    position: relative;
+    container-type: inline-size;
+}
+
+.offer img, .blog img {
+    width: 100%;
+}
+
+.offer div {
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    transform: translateY(-50%);
+}
+
+.offer h2 {
+    font-size: 7.1cqw;
+    line-height: 1.1;
+    margin-bottom: 4cqw;
+    color: white;
+}
+
+.offer small {
+    display: block;
+    font-size: .77em;
+    line-height: 1.4;
+}
+
+.offer:last-child div {
+    left: 8%;
+    right: auto;
+}
+
+.offer:last-child h2 {
+    color: var(--ink);
+    font-size: 6.4cqw;
+    margin-bottom: 2.5cqw;
+}
+
+.offer:last-child span, .offer:last-child a {
+    color: var(--red);
+}
+
+.offer:last-child a {
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 13px;
+    border-bottom: 1px solid;
+}
+
+.featured, .newsletter, .blog {
+    padding-block: clamp(60px, 8vw, 100px) var(--section-space);
+}
+
+.reviews {
+    text-align: center;
+    background: var(--shade) url("../../img/bg/testimonial.png") center / cover;
+    padding: clamp(60px, 8vw, 100px) 0 65px;
+}
+
+.reviews img {
+    margin: auto auto 27px;
+    border-radius: 50%;
+}
+
+.reviews figure {
+    max-width: 850px;
+    margin: auto;
+    color: var(--ink);
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 30px;
+}
+
+.reviews blockquote {
+    font-style: italic;
+}
+
+.reviews figcaption {
+    font-weight: bold;
+    margin: 22px auto clamp(40px, 8vw, 90px);
+}
+
+.newsletter {
+    text-align: center;
+}
+
+.newsletter h2 {
+    margin-bottom: 20px;
+}
+
+.newsletter p {
+    max-width: 710px;
+    margin: auto auto 50px;
+    font-size: 17px;
+    line-height: 27px;
+}
+
+.newsletter form {
+    display: flex;
+    max-width: 514px;
+    margin: auto;
+    box-shadow: 0 0 4px #0002;
+}
+
+.newsletter input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 10px 20px;
+}
+
+.newsletter button {
+    padding: 10px 34px;
+    border-radius: 0;
+    font-size: 14px;
+}
+
+.blog {
+    background-color: var(--shade);
+}
+
+.blog-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.blog time {
+    display: block;
+    margin-top: 23px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.blog h3 {
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.blog summary {
+    display: inline-block;
+    cursor: pointer;
+    color: #62801c;
+    margin: 16px 0;
+    border-bottom: 1px solid;
+}
+
+@media (min-width: 1601px) {
+    .hero { padding: 280px 0; }
+}
+
+@media (max-width: 767px) {
+    .hero { padding: 100px 0; }
+    .hero p { font-size: 16px; line-height: 26px; }
+    .hero a, .offer a { font-size: 11px; padding: 4px 16px; }
+    .offer:last-child a { padding: 0; }
+    .hero .dots { bottom: 18px; }
+
+    .offers, .blog-grid {
+        grid-template-columns: 1fr;
+        max-width: 570px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 479px) {
+    .hero { padding: 80px 0; }
+    .hero p { font-size: 14px; line-height: 24px; }
+    .newsletter form { flex-direction: column; }
+}
