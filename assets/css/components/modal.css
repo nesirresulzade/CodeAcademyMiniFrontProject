@@ -118,7 +118,7 @@ dialog::backdrop {
     #mini-cart {
         right: 50%;
         transform: translateX(50%);
-        max-height: calc(100dvh - 165px);
+        max-height: calc(100dvh - 181px);
     }
 }
 

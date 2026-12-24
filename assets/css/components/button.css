@@ -37,16 +37,22 @@
 
 .back-top {
     position: fixed;
-    bottom: 24px;
-    right: 20px;
-    padding: 12px;
+    bottom: 40px;
+    right: 40px;
+    width: 40px;
+    line-height: 40px;
+    font-size: 24px;
+    text-align: center;
     background: var(--green);
     color: white;
-    border-radius: 50%;
     z-index: 5;
 }
 
 .back-top:hover {
     color: white;
     background: var(--ink);
+}
+
+@media (max-width: 767px) {
+    .back-top { display: none; }
 }

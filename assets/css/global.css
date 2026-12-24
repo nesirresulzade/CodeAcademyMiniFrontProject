@@ -86,7 +86,7 @@ a:hover, button:hover {
 }
 
 .container {
-    width: min(1146px, 100% - 36px);
+    width: min(var(--content-width), 100% - 24px);
     margin-inline: auto;
 }
 

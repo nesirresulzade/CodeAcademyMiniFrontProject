@@ -36,7 +36,7 @@
     font-size: 18px;
 }
 
-.row-title a:hover, .pages .current {
+.row-title a:hover {
     color: var(--red);
 }
 

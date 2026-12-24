@@ -45,3 +45,13 @@ document.querySelector("#newsletter form").addEventListener("submit", event => {
     document.querySelector("#newsletter output").textContent = "Send the request in your email app to finish.";
     location.href = "mailto:christ@email.com?subject=Newsletter&body=" + encodeURIComponent(message);
 });
+
+// Open the full first article when following the mobile Blog Details link.
+function showBlogDetails() {
+    if (location.hash === "#blog-details") {
+        document.getElementById("blog-details").open = true;
+    }
+}
+
+window.addEventListener("hashchange", showBlogDetails);
+showBlogDetails();
