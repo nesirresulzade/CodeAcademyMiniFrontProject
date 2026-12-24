@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Christ Christmas Gift Shop</title>
+    <link rel="icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script defer src="assets/js/components/navbar.js"></script>
+    <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/pages/shop.js"></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="top-bar container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><span class="icon" aria-hidden="true">&#xf09a;</span></a>
+                <a href="https://twitter.com/" aria-label="Twitter"><span class="icon" aria-hidden="true">&#xf099;</span></a>
+                <a href="https://www.linkedin.com/" aria-label="LinkedIn"><span class="icon" aria-hidden="true">&#xf0e1;</span></a>
+                <a href="https://www.instagram.com/" aria-label="Instagram"><span class="icon" aria-hidden="true">&#xf16d;</span></a>
+                <a href="https://www.pinterest.com/" aria-label="Pinterest"><span class="icon" aria-hidden="true">&#xf231;</span></a>
+            </div>
+            <a href="index.html" aria-label="Christ home">
+                <img src="assets/img/logo.png" width="113" height="60" alt="Christ">
+            </a>
+            <div class="account">
+                <button data-open="account">My Account</button>
+                <button data-open="wishlist">Wishlist<span data-wishlist-count></span></button>
+                <button class="cart-button" data-open="cart" aria-label="Open cart">
+                    <span class="icon" aria-hidden="true">&#xf07a;</span>
+                    <span data-cart-count>0</span>
+                </button>
+            </div>
+        </div>
+        <div class="navigation">
+            <div class="container nav-bar">
+                <a class="small-logo" href="index.html"><img src="assets/img/logo.png" width="80" alt="Christ"></a>
+                <button class="menu-toggle" aria-controls="menu" aria-expanded="false">
+                    <span class="icon" aria-hidden="true">&#xf0c9;</span> Menu
+                </button>
+                <nav id="menu" aria-label="Main">
+                    <a href="index.html">Home</a>
+                    <a href="shop.html" aria-current="page">Shop</a>
+                    <a href="index.html#about">About</a>
+                    <div class="pages">
+                        <button aria-expanded="false" aria-controls="page-links">Pages</button>
+                        <div id="page-links" hidden>
+                            <a href="product-details.html">Product Details</a>
+                            <button data-open="cart">Cart</button>
+                            <button data-open="wishlist">Wishlist</button>
+                        </div>
+                    </div>
+                    <a href="index.html#blog">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <button class="search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="search">
+                    <span class="icon" aria-hidden="true">&#xf002;</span>
+                </button>
+                <form role="search" id="search" action="shop.html" hidden>
+                    <input name="q" type="search" placeholder="Search..." aria-label="Product name" required>
+                    <button aria-label="Search"><span class="icon" aria-hidden="true">&#xf002;</span></button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-banner">
+            <h1>Shop Page</h1>
+        </div>
+        <section class="container catalog" aria-label="Products">
+            <div class="search-result" hidden>
+                <p role="status"></p>
+                <a href="shop.html">Show all products</a>
+            </div>
+            <div class="product-grid">
+                <article class="product-card" data-product="1">
+                    <div class="product-image">
+                        <a href="product-details.html?id=1">
+                            <img src="assets/img/product/1.jpg" width="370" height="440" alt="Holiday Candle" loading="lazy">
+                        </a>
+                        <button class="favorite" data-favorite aria-pressed="false" aria-label="Wishlist, Holiday Candle">
+                            <span class="icon" aria-hidden="true">&#xf08a;</span>
+                        </button>
+                        <span class="new-label">New</span>
+                    </div>
+                    <h2><a href="product-details.html?id=1">Holiday Candle</a></h2>
+                    <a class="category" href="shop.html">Catalog</a>
+                    <p class="price">$38</p>
+                    <button class="button" data-add>Add to cart</button>
+                </article>
+
+                <article class="product-card" data-product="2">
+                    <div class="product-image">
+                        <a href="product-details.html?id=2">
+                            <img src="assets/img/product/2.jpg" width="370" height="440" alt="Christmas Tree" loading="lazy">
+                        </a>
+                        <button class="favorite" data-favorite aria-pressed="false" aria-label="Wishlist, Christmas Tree">
+                            <span class="icon" aria-hidden="true">&#xf08a;</span>
+                        </button>
+                    </div>
+                    <h2><a href="product-details.html?id=2">Christmas Tree</a></h2>
+                    <a class="category" href="shop.html">Catalog</a>
+                    <p class="price">$38</p>
+                    <button class="button" data-add>Add to cart</button>
+                </article>
+
+                <article class="product-card" data-product="3">
+                    <div class="product-image">
+                        <a href="product-details.html?id=3">
+                            <img src="assets/img/product/3.jpg" width="370" height="440" alt="Santa Claus Doll" loading="lazy">
+                        </a>
+                        <button class="favorite" data-favorite aria-pressed="false" aria-label="Wishlist, Santa Claus Doll">
+                            <span class="icon" aria-hidden="true">&#xf08a;</span>
+                        </button>
+                    </div>
+                    <h2><a href="product-details.html?id=3">Santa Claus Doll</a></h2>
+                    <a class="category" href="shop.html">Catalog</a>
+                    <p class="price">$38</p>
+                    <button class="button" data-add>Add to cart</button>
+                </article>
+
+                <article class="product-card" data-product="4">
+                    <div class="product-image">
+                        <a href="product-details.html?id=4">
+                            <img src="assets/img/product/4.jpg" width="370" height="440" alt="Holiday Cap" loading="lazy">
+                        </a>
+                        <button class="favorite" data-favorite aria-pressed="false" aria-label="Wishlist, Holiday Cap">
+                            <span class="icon" aria-hidden="true">&#xf08a;</span>
+                        </button>
+                        <span class="new-label">New</span>
+                    </div>
+                    <h2><a href="product-details.html?id=4">Holiday Cap</a></h2>
+                    <a class="category" href="shop.html">Catalog</a>
+                    <p class="price">$38</p>
+                    <button class="button" data-add>Add to cart</button>
+                </article>
+
+                <article class="product-card" data-product="5">
+                    <div class="product-image">
+                        <a href="product-details.html?id=5">
+                            <img src="assets/img/product/5.jpg" width="370" height="440" alt="Holiday Doll" loading="lazy">
+                        </a>
+                        <button class="favorite" data-favorite aria-pressed="false" aria-label="Wishlist, Holiday Doll">
+                            <span class="icon" aria-hidden="true">&#xf08a;</span>
+                        </button>
+                    </div>
+                    <h2><a href="product-details.html?id=5">Holiday Doll</a></h2>
+                    <a class="category" href="shop.html">Catalog</a>
+                    <p class="price">$38</p>
+                    <button class="button" data-add>Add to cart</button>
+                </article>
+
+                <article class="product-card" data-product="6">
+                    <div class="product-image">
+                        <a href="product-details.html?id=6">
+                            <img src="assets/img/product/6.jpg" width="370" height="440" alt="Holiday Candle Set" loading="lazy">
+                        </a>
+                        <button class="favorite" data-favorite aria-pressed="false" aria-label="Wishlist, Holiday Candle Set">
+                            <span class="icon" aria-hidden="true">&#xf08a;</span>
+                        </button>
+                    </div>
+                    <h2><a href="product-details.html?id=6">Holiday Candle Set</a></h2>
+                    <a class="category" href="shop.html">Catalog</a>
+                    <p class="price">$38</p>
+                    <button class="button" data-add>Add to cart</button>
+                </article>
+            </div>
+            <nav class="product-links" aria-label="Jump to product details">
+                <a href="product-details.html?id=1" title="Holiday Candle" aria-label="View Holiday Candle">1</a>
+                <a href="product-details.html?id=2" title="Christmas Tree" aria-label="View Christmas Tree">2</a>
+                <a href="product-details.html?id=3" title="Santa Claus Doll" aria-label="View Santa Claus Doll">3</a>
+                <a href="product-details.html?id=4" title="Holiday Cap" aria-label="View Holiday Cap">4</a>
+                <a href="product-details.html?id=5" title="Holiday Doll" aria-label="View Holiday Doll">5</a>
+                <a href="product-details.html?id=6" title="Holiday Candle Set" aria-label="View Holiday Candle Set">6</a>
+                <a class="icon" href="product-details.html" aria-label="Browse product details">&#xf105;</a>
+            </nav>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="about">
+        <div class="container footer-content">
+            <section>
+                <h2><img src="assets/img/footer-logo.png" alt="Christ" width="113" height="60"></h2>
+                <p>Christ is a Christmas gift shop for the whole family. Find festive candles, decorations and little surprises to put under the tree.</p>
+            </section>
+            <section>
+                <h2>Information</h2>
+                <ul>
+                    <li><a href="index.html#about">About us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="index.html#reviews">Customer reviews</a></li>
+                    <li><a href="index.html#blog">Christmas blog</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Categories</h2>
+                <ul>
+                    <li><a href="shop.html?q=cap">Costumes</a></li>
+                    <li><a href="shop.html?q=candle">Candles</a></li>
+                    <li><a href="shop.html?q=tree">Christmas Trees</a></li>
+                    <li><a href="shop.html?q=doll">Dolls</a></li>
+                    <li><a href="shop.html">Decorations</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Contact Us</h2>
+                <address>
+                    <p><strong>Address</strong> House 09, Road 3, Dhaka</p>
+                    <p><strong>Phone</strong> <a href="tel:+9985478565">+99 854 785 65</a></p>
+                    <p><strong>Fax</strong> +55 784 7585</p>
+                    <p><strong>Email</strong> <a href="mailto:christ@email.com">christ@email.com</a></p>
+                </address>
+            </section>
+        </div>
+        <p class="container copyright">Powered by <a href="https://hastech.company/">HasTech</a>.</p>
+    </footer>
+    <a class="back-top icon" href="#top" aria-label="Back to top" hidden>&#xf106;</a>
+</body>
+</html>

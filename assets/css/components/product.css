@@ -40,7 +40,7 @@
     line-height: 18px;
 }
 
-.product-card h3 {
+.product-card :is(h2, h3) {
     margin-top: 21px;
     font-size: 20px;
     line-height: 30px;
