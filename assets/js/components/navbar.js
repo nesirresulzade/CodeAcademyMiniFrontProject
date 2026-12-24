@@ -9,10 +9,13 @@
         button.setAttribute("aria-expanded", open);
         if (panel.id === "menu") {
             panel.classList.toggle("expanded", open);
+        } else if (panel.id === "search") {
+            panel.inert = !open;
+            button.setAttribute("aria-label", open ? "Close search" : "Search products");
+            if (open) panel.querySelector("input").focus({ preventScroll: true });
         } else {
             panel.hidden = !open;
         }
-        if (open && panel.id === "search") panel.querySelector("input").focus();
     }
 
     document.addEventListener("click", event => {
@@ -27,7 +30,13 @@
     });
 
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape") toggles.forEach(button => setExpanded(button, false));
+        if (event.key !== "Escape") return;
+        for (const button of toggles) {
+            if (button.getAttribute("aria-expanded") === "true") {
+                setExpanded(button, false);
+                button.focus({ preventScroll: true });
+            }
+        }
     });
 
     function updateHeader() {

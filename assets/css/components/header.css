@@ -76,7 +76,7 @@
     position: relative;
 }
 
-#page-links, #search {
+#page-links {
     position: absolute;
     top: 100%;
     background: white;
@@ -98,19 +98,104 @@
 
 .search-toggle {
     margin-left: auto;
-    padding: 10px 0 10px 12px;
+    width: 30px;
+    height: 40px;
+    display: grid;
+    place-items: center end;
+}
+
+.search-icon {
+    display: block;
+    position: relative;
+    width: 16px;
+    height: 16px;
+}
+
+.search-icon::before, .search-icon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.search-icon::before {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+.search-icon::after {
+    width: 7px;
+    height: 1.5px;
+    top: 12px;
+    left: 9px;
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+.search-toggle[aria-expanded="true"] .search-icon::before,
+.search-toggle[aria-expanded="true"] .search-icon::after {
+    top: 7px;
+    left: 0;
+    width: 16px;
+    height: 1.5px;
+    border: 0;
+    border-radius: 0;
+    background: currentColor;
+}
+
+.search-toggle[aria-expanded="true"] .search-icon::before {
+    transform: rotate(-45deg);
 }
 
 #search {
-    right: 0;
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    z-index: 2;
     display: flex;
-    width: min(320px, 100%);
+    width: min(342px, 100% - 30px);
+    background: white;
+    border: 1px solid #eee;
+    transform: translate(30px, -50%);
+    visibility: hidden;
+    opacity: 0;
+    transition: transform .3s, opacity .3s, visibility 0s linear .3s;
+}
+
+.search-toggle[aria-expanded="true"] + #search {
+    transition-delay: 0s;
+    visibility: visible;
+    transform: translate(0, -50%);
+    opacity: 1;
 }
 
 #search input {
-    width: 100%;
     min-width: 0;
-    border: none;
+    flex: 1;
+    height: 40px;
+    border: 1px solid transparent;
+    padding: 7px 15px;
+    outline: none;
+}
+
+#search:focus-within {
+    border-color: #ddd;
+}
+
+#search button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+}
+
+@media (max-width: 767px) {
+    #search { width: min(242px, 100% - 30px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #search { transition: none; }
 }
 
 #site-header.is-sticky {
