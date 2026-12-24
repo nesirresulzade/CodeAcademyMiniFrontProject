@@ -31,7 +31,9 @@ function setupGallery() {
 
         photos.forEach((button, position) => {
             button.hidden = position === (current + 2) % photos.length;
-            button.style.order = (position - current + 1 + photos.length) % photos.length;
+            const order = (position - current + 1 + photos.length) % photos.length;
+            button.style.order = order;
+            button.dataset.position = order;
             button.setAttribute("aria-pressed", position === current);
         });
     }

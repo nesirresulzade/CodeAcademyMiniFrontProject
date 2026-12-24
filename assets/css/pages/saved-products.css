@@ -2,7 +2,15 @@
     padding-block: var(--section-space);
 }
 
+.table-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.table-scroll:has(table[hidden]) { display: none; }
+
 #cart table, #wishlist table {
+    min-width: 977px;
     border-collapse: collapse;
     width: 100%;
     text-align: center;
@@ -25,7 +33,7 @@
 .row-image { width: 12%; }
 .row-title { width: 26%; }
 .row-remove { width: 10.5%; }
-.unit-price, .stock, td[data-label="Quantity"] { width: 14%; }
+.unit-price, .stock, #cart td:nth-child(4) { width: 14%; }
 
 .row-image img {
     margin: 15px auto;
@@ -60,7 +68,7 @@
     color: var(--red);
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1002px) {
     #wishlist .row-number { width: 6.9%; }
     #wishlist .row-image { width: 12.2%; }
     #wishlist .row-title { width: 26.2%; }
@@ -93,7 +101,7 @@
 #cart-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap);
+    gap: 30px var(--gap);
     margin-top: 30px;
 }
 
@@ -117,7 +125,7 @@
     margin: 15px 0 18px;
 }
 
-#coupon output {
+#coupon output:not(:empty) {
     display: block;
     margin-top: 6px;
 }
@@ -143,75 +151,25 @@
     margin-bottom: 16px;
 }
 
-@media (max-width: 1023px) {
-    #cart-actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    #cart-actions > div { grid-column: 1 / -1; }
+@media (max-width: 1001px) {
+    /* Keep the reference column widths inside a separately scrollable table. */
+    .table-scroll table { table-layout: fixed; }
+    .table-scroll th:nth-child(1) { width: 66px; }
+    .table-scroll th:nth-child(2) { width: 140px; }
+    .table-scroll th:nth-child(3) { width: 250px; }
+    .table-scroll th:nth-child(4), .table-scroll th:nth-child(5) { width: 130px; }
+    .table-scroll th:nth-child(6) { width: 160px; }
+    .table-scroll th:nth-child(7) { width: 100px; }
 }
 
-@media (max-width: 900px) {
-    :is(#cart, #wishlist) table,
-    :is(#cart, #wishlist) tbody {
-        display: block;
-    }
-
-    :is(#cart, #wishlist) thead, .row-number {
-        display: none;
-    }
-
-    :is(#cart, #wishlist) tr {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(84px, 25%) 1fr;
-        align-items: center;
-        gap: 10px 16px;
-        border-bottom: 1px solid #d7dbe0;
-        padding: 20px 0;
-        text-align: left;
-    }
-
-    :is(#cart, #wishlist) tr td {
-        width: auto;
-        grid-column: 2;
-        padding: 0;
-        border: none;
-    }
-
-    :is(#cart, #wishlist) .row-image {
-        grid-column: 1;
-        grid-row: 1 / 5;
-    }
-
-    .row-image img { margin: auto; }
-
-    :is(#cart, #wishlist) .row-title { padding-right: 32px; }
-
-    .row-remove {
-        position: absolute;
-        top: 12px;
-        right: 0;
-    }
-
-    td[data-label] {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    td[data-label]::before {
-        content: attr(data-label);
-        color: var(--ink);
-        text-transform: none;
-    }
+@media (max-width: 991px) {
+    #cart-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 580px) {
-    #cart-actions { grid-template-columns: 1fr; }
-    #cart-summary p { padding-left: 0; }
-    .row-title a { font-size: 16px; }
-    #wishlist .button { padding-inline: 14px; }
+@media (max-width: 767px) {
+    #cart-actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 479px) {
+    #cart-actions > div { flex-direction: column; align-items: flex-start; }
 }
