@@ -1,0 +1,108 @@
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-bold-italic.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: FontAwesome;
+    src: url("../fonts/fontawesome.woff2") format("woff2");
+    font-display: block;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--paper);
+    font: 14px/24px Lora, Georgia, serif;
+    color: var(--text);
+}
+
+h1, h2, h3 {
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+a, button {
+    transition: color .2s, background-color .2s;
+}
+
+a:hover, button:hover {
+    color: var(--red);
+}
+
+:focus-visible {
+    outline: 3px solid #2671a3;
+    outline-offset: 3px;
+}
+
+.icon {
+    font: normal 16px/1 FontAwesome;
+}
+
+.container {
+    width: min(1146px, 100% - 36px);
+    margin-inline: auto;
+}
+
+.page-banner {
+    display: grid;
+    place-items: center;
+    background: #333 url("../img/bg/page-banner.jpg") center / cover;
+    min-height: 340px;
+}
+
+.page-banner h1 {
+    text-transform: uppercase;
+    font-size: clamp(23px, 5vw, 40px);
+    color: white;
+}
+
+.section-title {
+    padding: 14px 0;
+    text-align: center;
+    background: url("../img/section-title-bg.png") no-repeat center;
+    font-size: clamp(24px, 4vw, 36px);
+    line-height: 40px;
+    margin-bottom: clamp(30px, 5vw, 60px);
+}
+
+@media (min-width: 1601px) {
+    .page-banner { min-height: 500px; }
+}
+
+@media (max-width: 991px) {
+    .page-banner { min-height: clamp(150px, 32vw, 280px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}

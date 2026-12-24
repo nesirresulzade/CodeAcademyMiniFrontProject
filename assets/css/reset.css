@@ -1,0 +1,43 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ul, figure, blockquote, fieldset {
+    margin: 0;
+}
+
+ul, button, fieldset {
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+button, fieldset, dialog {
+    border: 0;
+}
+
+a, button, input, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+[hidden] {
+    display: none !important;
+}
