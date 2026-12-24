@@ -7,7 +7,7 @@
     --green: #83a931;
     --content-width: 1146px;
     --gap: 24px;
-    --section-space: clamp(60px, 10vw, 120px);
+    --section-space: 120px;
 }
 
 @media (max-width: 767px) {

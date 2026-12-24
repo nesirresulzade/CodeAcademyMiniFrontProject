@@ -6,8 +6,8 @@
 #footer-content {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 2fr;
-    gap: 36px var(--gap);
-    padding: 80px 0 100px;
+    gap: 40px var(--gap);
+    padding: 80px 0 90px;
 }
 
 #footer-content h2 {
@@ -45,15 +45,12 @@
     letter-spacing: .5px;
 }
 
-@media (max-width: 991px) {
-    #footer-content { grid-template-columns: 1fr 1fr; }
+@media (min-width: 768px) and (max-width: 991px) {
+    #footer-content { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #about, #footer-contact { grid-column: span 2; }
 }
 
-@media (max-width: 600px) {
-    #footer-content {
-        grid-template-columns: 1fr;
-        padding: 50px 0;
-    }
-
-    #footer-content h2 { margin: 0 0 16px; }
+@media (max-width: 767px) {
+    #footer-content { grid-template-columns: 1fr; }
+    #footer-content h2 { margin-top: 0; }
 }

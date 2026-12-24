@@ -17,11 +17,12 @@
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-top: 70px;
+    margin-top: 80px;
 }
 
 .product-links a {
     width: 26px;
+    border-radius: 3px;
     line-height: 26px;
     text-align: center;
 }
