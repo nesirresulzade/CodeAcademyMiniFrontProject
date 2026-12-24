@@ -22,7 +22,9 @@
 }
 
 .footer-content ul, .footer-content address {
-    font: normal 13px/26px Lora, serif;
+    font-size: 13px;
+    line-height: 26px;
+    font-style: normal;
 }
 
 .footer-content strong {

@@ -64,7 +64,8 @@
 }
 
 #menu > a, .pages > button {
-    padding: 28px 0;
+    line-height: 30px;
+    padding: 25px 0;
 }
 
 #menu [aria-current], .pages button[aria-expanded="true"] {

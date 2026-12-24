@@ -46,6 +46,10 @@
     line-height: 30px;
 }
 
+.product-card :is(h2, h3) a {
+    display: block;
+}
+
 .product-card a:hover {
     color: var(--green);
 }
