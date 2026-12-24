@@ -1,14 +1,43 @@
-const hero = document.querySelector("#hero");
-const reviews = document.querySelector("#reviews");
+const hero = document.getElementById("hero");
+const reviews = document.getElementById("reviews");
+const reviewCards = reviews.querySelectorAll("figure");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 setupSlider(hero, index => {
     hero.classList.toggle("second-slide", index === 1);
+    if (reduceMotion.matches) return;
+
+    // Alternate the entry direction of the heading, caption and link.
+    hero.querySelectorAll(".hero-content > *").forEach((element, position) => {
+        const offset = position % 2 === 0 ? "-100px" : "100px";
+        element.animate([
+            { opacity: 0, transform: "translateX(" + offset + ")" },
+            { opacity: 1, offset: 0.5 },
+            { opacity: 1, transform: "translateX(0)" }
+        ], { duration: 1000, easing: "ease" });
+    });
 });
 
-setupSlider(reviews, index => {
-    reviews.querySelectorAll("figure").forEach((review, position) => {
-        review.hidden = index !== position;
+setupSlider(reviews, (next, current, direction) => {
+    const outgoing = reviewCards[current];
+    const incoming = reviewCards[next];
+    reviewCards.forEach(card => {
+        card.getAnimations().forEach(animation => animation.cancel());
+        card.hidden = card !== incoming;
     });
+
+    if (reduceMotion.matches) return;
+    outgoing.hidden = false;
+    const options = { duration: 500, easing: "ease" };
+    const exit = outgoing.animate([
+        { transform: "translateX(0)" },
+        { transform: "translateX(" + (-100 * direction) + "%)" }
+    ], options);
+    incoming.animate([
+        { transform: "translateX(" + (100 * direction) + "%)" },
+        { transform: "translateX(0)" }
+    ], options);
+    exit.onfinish = () => { outgoing.hidden = true; };
 });
 
 document.querySelector("#newsletter form").addEventListener("submit", event => {
