@@ -86,7 +86,7 @@ a:hover, button:hover {
 }
 
 .container {
-    width: min(1146px, 100% - 36px);
+    width: min(var(--content-width), 100% - 24px);
     margin-inline: auto;
 }
 
@@ -99,17 +99,17 @@ a:hover, button:hover {
 
 #page-banner h1 {
     text-transform: uppercase;
-    font-size: clamp(23px, 5vw, 40px);
+    font-size: 40px;
     color: white;
 }
 
 .section-title {
-    padding: 14px 0;
+    padding: 20px 0;
     text-align: center;
     background: url("../img/section-title-bg.png") no-repeat center;
-    font-size: clamp(24px, 4vw, 36px);
-    line-height: 40px;
-    margin-bottom: clamp(30px, 5vw, 60px);
+    font-size: 36px;
+    line-height: 28px;
+    margin-bottom: 60px;
 }
 
 @media (min-width: 1601px) {
@@ -117,7 +117,19 @@ a:hover, button:hover {
 }
 
 @media (max-width: 991px) {
-    #page-banner { min-height: clamp(150px, 32vw, 280px); }
+    #page-banner { min-height: 280px; }
+}
+
+@media (max-width: 767px) {
+    #page-banner { min-height: 224px; }
+    #page-banner h1 { font-size: 24px; }
+    .section-title { font-size: 30px; }
+}
+
+@media (max-width: 479px) {
+    #page-banner { min-height: 138px; }
+    #page-banner h1 { font-size: 18px; }
+    .section-title { font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

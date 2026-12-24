@@ -5,6 +5,15 @@
     --text: #7d7d7d;
     --red: #e11515;
     --green: #83a931;
+    --content-width: 1146px;
     --gap: 24px;
-    --section-space: clamp(60px, 10vw, 120px);
+    --section-space: 120px;
+}
+
+@media (max-width: 767px) {
+    :root { --content-width: 426px; }
+}
+
+@media (max-width: 479px) {
+    :root { --content-width: 276px; }
 }

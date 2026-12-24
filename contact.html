@@ -44,23 +44,45 @@
         <div id="navigation">
             <div id="nav-bar" class="container">
                 <a class="small-logo" href="index.html"><img src="assets/img/logo.png" width="80" alt="Christ"></a>
-                <button class="menu-toggle" aria-controls="menu" aria-expanded="false">
-                    <span class="icon" aria-hidden="true">&#xf0c9;</span> Menu
+                <button class="menu-toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
+                    <span aria-hidden="true"></span>
                 </button>
                 <nav id="menu" aria-label="Main">
-                    <a href="index.html">Home</a>
-                    <a href="shop.html">Shop</a>
-                    <a href="index.html#about">About</a>
-                    <div class="pages">
-                        <button aria-expanded="false" aria-controls="page-links">Pages</button>
-                        <div id="page-links" hidden>
-                            <a href="product-details.html">Product Details</a>
-                            <a href="cart.html">Cart</a>
-                            <a href="wishlist.html">Wishlist</a>
+                    <div class="menu-items">
+                        <a href="index.html">Home</a>
+                        <div class="menu-group">
+                            <a href="shop.html">Shop</a>
+                            <button class="expand" aria-label="Shop submenu" aria-controls="shop-links" aria-expanded="false"></button>
+                            <div id="shop-links" class="submenu">
+                                <div>
+                                    <a href="shop.html">Shop Page</a>
+                                    <a href="product-details.html">Product Details</a>
+                                </div>
+                            </div>
                         </div>
+                        <a href="index.html#about">About</a>
+                        <div class="menu-group pages">
+                            <button aria-controls="page-links" aria-expanded="false">Pages</button>
+                            <div id="page-links" class="submenu">
+                                <div>
+                                    <a href="cart.html">Cart</a>
+                                    <a href="cart.html#cart-summary">Checkout</a>
+                                    <a href="wishlist.html">Wishlist</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-group">
+                            <a href="index.html#blog">Blog</a>
+                            <button class="expand" aria-label="Blog submenu" aria-controls="blog-links" aria-expanded="false"></button>
+                            <div id="blog-links" class="submenu">
+                                <div>
+                                    <a href="index.html#blog">Blog Page</a>
+                                    <a href="index.html#blog-details">Blog Details</a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="contact.html" aria-current="page">Contact</a>
                     </div>
-                    <a href="index.html#blog">Blog</a>
-                    <a href="contact.html" aria-current="page">Contact</a>
                 </nav>
                 <button class="search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="search">
                     <span class="search-icon" aria-hidden="true"></span>
