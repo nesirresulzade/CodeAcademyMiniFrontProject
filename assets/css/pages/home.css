@@ -172,18 +172,28 @@
 
 #review-window {
     display: grid;
-    overflow: hidden;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+    contain: paint;
     max-width: 850px;
     margin-inline: auto;
 }
 
-#reviews figure {
+.review-slide {
     grid-area: 1 / 1;
-    width: 100%;
-    margin: auto;
+    min-width: 0;
+    overflow: clip;
+}
+
+#reviews figure {
     color: var(--ink);
     font-size: clamp(16px, 2vw, 20px);
     line-height: 30px;
+}
+
+/* Inactive reviews still reserve their height, keeping the dots in place. */
+#reviews figure[aria-hidden="true"] {
+    visibility: hidden;
 }
 
 #reviews blockquote {

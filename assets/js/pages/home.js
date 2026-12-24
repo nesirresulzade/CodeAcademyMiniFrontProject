@@ -23,21 +23,19 @@ setupSlider(reviews, (next, current, direction) => {
     const incoming = reviewCards[next];
     reviewCards.forEach(card => {
         card.getAnimations().forEach(animation => animation.cancel());
-        card.hidden = card !== incoming;
+        card.setAttribute("aria-hidden", card !== incoming);
     });
 
     if (reduceMotion.matches) return;
-    outgoing.hidden = false;
     const options = { duration: 500, easing: "ease" };
-    const exit = outgoing.animate([
-        { transform: "translateX(0)" },
-        { transform: "translateX(" + (-100 * direction) + "%)" }
+    outgoing.animate([
+        { visibility: "visible", transform: "translateX(0)" },
+        { visibility: "visible", transform: "translateX(" + (-100 * direction) + "%)" }
     ], options);
     incoming.animate([
         { transform: "translateX(" + (100 * direction) + "%)" },
         { transform: "translateX(0)" }
     ], options);
-    exit.onfinish = () => { outgoing.hidden = true; };
 });
 
 document.querySelector("#newsletter form").addEventListener("submit", event => {
