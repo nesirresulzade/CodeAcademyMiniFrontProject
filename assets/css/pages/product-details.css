@@ -114,30 +114,6 @@
     padding: 8px 36px;
 }
 
-.quantity {
-    display: flex;
-    border-radius: 4px;
-    border: 1px solid #b5b5b5;
-}
-
-.quantity button {
-    width: 30px;
-    height: 38px;
-}
-
-.quantity input {
-    appearance: textfield;
-    text-align: center;
-    width: 36px;
-    border: 0;
-    background: transparent;
-}
-
-.quantity input::-webkit-inner-spin-button,
-.quantity input::-webkit-outer-spin-button {
-    appearance: none;
-}
-
 .actions, .share, .share a {
     font-size: 12px;
 }

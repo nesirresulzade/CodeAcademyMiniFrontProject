@@ -11,6 +11,7 @@ function notifyUser(message) {
 
 function updateLists() {
     const { cart, wishlist } = shoppingLists;
+    renderMiniCart();
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     document.querySelector("[data-cart-count]").textContent = count;
     document.querySelector("[data-wishlist-count]").textContent = wishlist.length ? " (" + wishlist.length + ")" : "";
@@ -22,10 +23,6 @@ function updateLists() {
         button.querySelector(".icon").textContent = saved ? "\uf004" : "\uf08a";
     });
 }
-
-document.querySelectorAll("[data-open]").forEach(button => {
-    button.addEventListener("click", () => listDialog.open(button.dataset.open));
-});
 
 // Wait for the detail page to select its product before reading the ID.
 document.addEventListener("DOMContentLoaded", () => {
