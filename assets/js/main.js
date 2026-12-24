@@ -14,7 +14,7 @@ function updateLists() {
     renderMiniCart();
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     document.querySelector("[data-cart-count]").textContent = count;
-    document.querySelector("[data-wishlist-count]").textContent = wishlist.length ? " (" + wishlist.length + ")" : "";
+    document.querySelector("#wishlist-link").setAttribute("aria-label", "Wishlist (" + wishlist.length + ")");
 
     document.querySelectorAll("[data-favorite]").forEach(button => {
         const id = Number(button.closest("[data-product]").dataset.product);

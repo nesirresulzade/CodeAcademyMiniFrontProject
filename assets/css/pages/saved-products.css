@@ -6,6 +6,7 @@
     border-collapse: collapse;
     width: 100%;
     text-align: center;
+    color: #212529;
 }
 
 :is(#cart, #wishlist) :is(th, td) {
@@ -14,7 +15,7 @@
 }
 
 :is(#cart, #wishlist) th {
-    font-weight: 500;
+    font-weight: 400;
     line-height: 54px;
     text-transform: uppercase;
     color: var(--ink);
@@ -52,6 +53,18 @@
     width: 36px;
     height: 40px;
     font-size: 18px;
+    color: var(--text);
+}
+
+.row-remove button:hover {
+    color: var(--red);
+}
+
+@media (min-width: 901px) {
+    #wishlist .row-number { width: 6.9%; }
+    #wishlist .row-image { width: 12.2%; }
+    #wishlist .row-title { width: 26.2%; }
+    #wishlist .stock, #wishlist .unit-price { width: 13.65%; }
 }
 
 #cart .quantity {
