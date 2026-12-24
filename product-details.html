@@ -7,8 +7,11 @@
     <link rel="icon" href="assets/img/favicon.ico">
     <link rel="stylesheet" href="assets/css/main.css">
     <script defer src="assets/js/components/navbar.js"></script>
-    <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/products.js"></script>
+    <script defer src="assets/js/utils/helpers.js"></script>
+    <script defer src="assets/js/lists.js"></script>
+    <script defer src="assets/js/components/modal.js"></script>
+    <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/pages/product-details.js"></script>
 </head>
 <body id="top">
@@ -175,5 +178,37 @@
         <p class="container copyright">Powered by <a href="https://hastech.company/">HasTech</a>.</p>
     </footer>
     <a class="back-top icon" href="#top" aria-label="Back to top" hidden>&#xf106;</a>
+
+    <dialog class="list-dialog" aria-labelledby="list-title">
+        <div class="dialog-header">
+            <h2 id="list-title">Cart</h2>
+            <button class="close-dialog" aria-label="Close">&times;</button>
+        </div>
+        <div class="list-body"></div>
+        <p class="list-total"></p>
+        <div class="dialog-links">
+            <a class="button" href="shop.html">Shop</a>
+            <button data-open="wishlist">Wishlist</button>
+            <button data-open="cart">Cart</button>
+        </div>
+        <p class="list-notice" role="status"></p>
+    </dialog>
+    <template id="list-row">
+        <article class="list-item">
+            <img width="68" height="81" alt="">
+            <div>
+                <h3><a></a></h3>
+                <p></p>
+                <div class="item-buttons">
+                    <button data-minus aria-label="Decrease quantity">−</button>
+                    <span></span>
+                    <button data-plus aria-label="Increase quantity">+</button>
+                    <button data-move>Add to cart</button>
+                </div>
+            </div>
+            <button class="icon remove" aria-label="Remove">&#xf014;</button>
+        </article>
+    </template>
+    <div class="toast" role="status"></div>
 </body>
 </html>
