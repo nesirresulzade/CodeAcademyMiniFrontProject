@@ -1,0 +1,52 @@
+.button {
+    display: inline-block;
+    background-color: var(--ink);
+    color: white;
+    padding: 6px 23px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.button:hover, .button.green {
+    background-color: var(--green);
+    color: white;
+}
+
+.button.green:hover {
+    background-color: var(--ink);
+}
+
+.outline-button {
+    display: inline-block;
+    border: 2px solid;
+    border-radius: 5px;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 4px 25px;
+    font-size: 13px;
+}
+
+.outline-button:hover {
+    background: white;
+    border-color: white;
+    color: var(--red);
+}
+
+.back-top {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    padding: 12px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+.back-top:hover {
+    color: white;
+    background: var(--ink);
+}

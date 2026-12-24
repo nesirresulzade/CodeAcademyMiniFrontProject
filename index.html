@@ -3,11 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/main.css">
-    <script type="module" src="./assets/js/main.js" defer></script>
-    <title>Document</title>
+    <title>Home | Christ Christmas Gift Shop</title>
+    <link rel="icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script defer src="assets/js/components/navbar.js"></script>
+    <script defer src="assets/js/main.js"></script>
 </head>
-<body>
-    
+<body id="top">
+    <header class="site-header">
+        <div class="top-bar container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/" aria-label="Facebook"><span class="icon" aria-hidden="true">&#xf09a;</span></a>
+                <a href="https://twitter.com/" aria-label="Twitter"><span class="icon" aria-hidden="true">&#xf099;</span></a>
+                <a href="https://www.linkedin.com/" aria-label="LinkedIn"><span class="icon" aria-hidden="true">&#xf0e1;</span></a>
+                <a href="https://www.instagram.com/" aria-label="Instagram"><span class="icon" aria-hidden="true">&#xf16d;</span></a>
+                <a href="https://www.pinterest.com/" aria-label="Pinterest"><span class="icon" aria-hidden="true">&#xf231;</span></a>
+            </div>
+            <a href="index.html" aria-label="Christ home">
+                <img src="assets/img/logo.png" width="113" height="60" alt="Christ">
+            </a>
+            <div class="account">
+                <button data-open="account">My Account</button>
+                <button data-open="wishlist">Wishlist<span data-wishlist-count></span></button>
+                <button class="cart-button" data-open="cart" aria-label="Open cart">
+                    <span class="icon" aria-hidden="true">&#xf07a;</span>
+                    <span data-cart-count>0</span>
+                </button>
+            </div>
+        </div>
+        <div class="navigation">
+            <div class="container nav-bar">
+                <a class="small-logo" href="index.html"><img src="assets/img/logo.png" width="80" alt="Christ"></a>
+                <button class="menu-toggle" aria-controls="menu" aria-expanded="false">
+                    <span class="icon" aria-hidden="true">&#xf0c9;</span> Menu
+                </button>
+                <nav id="menu" aria-label="Main">
+                    <a href="index.html" aria-current="page">Home</a>
+                    <a href="shop.html">Shop</a>
+                    <a href="index.html#about">About</a>
+                    <div class="pages">
+                        <button aria-expanded="false" aria-controls="page-links">Pages</button>
+                        <div id="page-links" hidden>
+                            <a href="product-details.html">Product Details</a>
+                            <button data-open="cart">Cart</button>
+                            <button data-open="wishlist">Wishlist</button>
+                        </div>
+                    </div>
+                    <a href="index.html#blog">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <button class="search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="search">
+                    <span class="icon" aria-hidden="true">&#xf002;</span>
+                </button>
+                <form role="search" id="search" action="shop.html" hidden>
+                    <input name="q" type="search" placeholder="Search..." aria-label="Product name" required>
+                    <button aria-label="Search"><span class="icon" aria-hidden="true">&#xf002;</span></button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h1>Christmas Sale</h1>
+    </main>
+
+    <footer class="site-footer" id="about">
+        <div class="container footer-content">
+            <section>
+                <h2><img src="assets/img/footer-logo.png" alt="Christ" width="113" height="60"></h2>
+                <p>Christ is a Christmas gift shop for the whole family. Find festive candles, decorations and little surprises to put under the tree.</p>
+            </section>
+            <section>
+                <h2>Information</h2>
+                <ul>
+                    <li><a href="index.html#about">About us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="index.html#reviews">Customer reviews</a></li>
+                    <li><a href="index.html#blog">Christmas blog</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Categories</h2>
+                <ul>
+                    <li><a href="shop.html?q=cap">Costumes</a></li>
+                    <li><a href="shop.html?q=candle">Candles</a></li>
+                    <li><a href="shop.html?q=tree">Christmas Trees</a></li>
+                    <li><a href="shop.html?q=doll">Dolls</a></li>
+                    <li><a href="shop.html">Decorations</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Contact Us</h2>
+                <address>
+                    <p><strong>Address</strong> House 09, Road 3, Dhaka</p>
+                    <p><strong>Phone</strong> <a href="tel:+9985478565">+99 854 785 65</a></p>
+                    <p><strong>Fax</strong> +55 784 7585</p>
+                    <p><strong>Email</strong> <a href="mailto:christ@email.com">christ@email.com</a></p>
+                </address>
+            </section>
+        </div>
+        <p class="container copyright">Powered by <a href="https://hastech.company/">HasTech</a>.</p>
+    </footer>
+    <a class="back-top icon" href="#top" aria-label="Back to top" hidden>&#xf106;</a>
 </body>
 </html>
