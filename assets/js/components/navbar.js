@@ -1,6 +1,6 @@
 (() => {
-    const header = document.querySelector(".site-header");
-    const topBar = header.querySelector(".top-bar");
+    const header = document.querySelector("#site-header");
+    const topBar = header.querySelector("#top-bar");
     const backTop = document.querySelector(".back-top");
     const toggles = header.querySelectorAll("[aria-controls]");
 

@@ -1,5 +1,22 @@
+/* Lora v37 Latin, the variable fonts used in the storefront design. */
 @font-face {
     font-family: Lora;
+    src: url("../fonts/lora-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-latin-italic.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* The extended faces also cover Azerbaijani names and messages. */
+@font-face {
+    font-family: LoraExtended;
     src: url("../fonts/lora-regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
@@ -7,7 +24,7 @@
 }
 
 @font-face {
-    font-family: Lora;
+    font-family: LoraExtended;
     src: url("../fonts/lora-bold.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
@@ -15,7 +32,7 @@
 }
 
 @font-face {
-    font-family: Lora;
+    font-family: LoraExtended;
     src: url("../fonts/lora-italic.woff2") format("woff2");
     font-weight: 400;
     font-style: italic;
@@ -23,7 +40,7 @@
 }
 
 @font-face {
-    font-family: Lora;
+    font-family: LoraExtended;
     src: url("../fonts/lora-bold-italic.woff2") format("woff2");
     font-weight: 700;
     font-style: italic;
@@ -42,7 +59,7 @@ html {
 
 body {
     background: var(--paper);
-    font: 14px/24px Lora, Georgia, serif;
+    font: 14px/24px Lora, LoraExtended, serif;
     color: var(--text);
 }
 
@@ -73,14 +90,14 @@ a:hover, button:hover {
     margin-inline: auto;
 }
 
-.page-banner {
+#page-banner {
     display: grid;
     place-items: center;
     background: #333 url("../img/bg/page-banner.jpg") center / cover;
     min-height: 340px;
 }
 
-.page-banner h1 {
+#page-banner h1 {
     text-transform: uppercase;
     font-size: clamp(23px, 5vw, 40px);
     color: white;
@@ -96,11 +113,11 @@ a:hover, button:hover {
 }
 
 @media (min-width: 1601px) {
-    .page-banner { min-height: 500px; }
+    #page-banner { min-height: 500px; }
 }
 
 @media (max-width: 991px) {
-    .page-banner { min-height: clamp(150px, 32vw, 280px); }
+    #page-banner { min-height: clamp(150px, 32vw, 280px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

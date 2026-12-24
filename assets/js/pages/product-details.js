@@ -1,6 +1,6 @@
 const requestedId = Number(new URLSearchParams(location.search).get("id"));
 const product = products.find(item => item.id === requestedId) || products[0];
-const view = document.querySelector(".product-view");
+const view = document.querySelector("#product-view");
 const mainPhoto = view.querySelector(".main-photo");
 
 view.dataset.product = product.id;
