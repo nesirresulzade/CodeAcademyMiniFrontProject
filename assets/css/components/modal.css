@@ -28,10 +28,6 @@ dialog::backdrop {
     margin-right: 20px;
 }
 
-.cart-button[aria-expanded="true"] {
-    color: var(--red);
-}
-
 #mini-cart {
     position: absolute;
     z-index: 15;
@@ -43,7 +39,7 @@ dialog::backdrop {
     overscroll-behavior: contain;
     padding: 20px;
     background: white;
-    box-shadow: 0 2px 5px #0002;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 15%);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.2;
@@ -70,6 +66,12 @@ dialog::backdrop {
     gap: 0 5px;
 }
 
+#mini-cart li img {
+    width: 65px;
+    height: 78px;
+    object-fit: cover;
+}
+
 #mini-cart li div {
     padding-left: 10px;
     color: var(--ink);
@@ -80,6 +82,10 @@ dialog::backdrop {
     display: block;
     font-size: 14px;
     margin-bottom: 5px;
+}
+
+#mini-cart li p {
+    color: #212529;
 }
 
 #mini-cart .remove {
