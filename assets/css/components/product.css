@@ -26,7 +26,17 @@
     color: white;
 }
 
-.favorite:hover, .favorite[aria-pressed="true"] {
+.product-card a, .product-card button {
+    transition: color .3s ease, background-color .3s ease;
+}
+
+.product-card :is(h2, h3) a:is(:hover, :focus-visible),
+.product-card .category:is(:hover, :focus-visible) {
+    color: var(--green);
+}
+
+.product-card .button:is(:hover, :focus-visible),
+.favorite:is(:hover, :focus-visible, [aria-pressed="true"]) {
     background: var(--green);
     color: white;
 }
@@ -35,7 +45,7 @@
     position: absolute;
     top: 30px;
     right: 30px;
-    color: #688729;
+    color: var(--green);
     border-bottom: 1px solid;
     line-height: 18px;
 }
@@ -48,10 +58,6 @@
 
 .product-card :is(h2, h3) a {
     display: block;
-}
-
-.product-card a:hover {
-    color: var(--green);
 }
 
 .category {

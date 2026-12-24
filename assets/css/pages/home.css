@@ -209,6 +209,32 @@
     grid-template-columns: repeat(3, 1fr);
 }
 
+.blog-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-image::before, .blog-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(255 255 255 / 10%);
+    transform: scale(0);
+    transform-origin: top left;
+    transition: transform .3s ease;
+    pointer-events: none;
+}
+
+.blog-image::after {
+    transform-origin: bottom right;
+}
+
+#blog article:is(:hover, :focus-within) .blog-image::before,
+#blog article:is(:hover, :focus-within) .blog-image::after {
+    transform: scale(1);
+    transition-duration: .4s;
+}
+
 #blog time {
     display: block;
     margin-top: 23px;
@@ -222,11 +248,18 @@
 }
 
 #blog summary {
+    color: var(--green);
+    font-style: italic;
+    transition: color .3s;
     display: inline-block;
     cursor: pointer;
-    color: #62801c;
+    line-height: 18px;
     margin: 16px 0;
     border-bottom: 1px solid;
+}
+
+#blog summary:hover {
+    color: var(--ink);
 }
 
 @media (min-width: 1601px) {
