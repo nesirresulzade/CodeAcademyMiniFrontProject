@@ -18,11 +18,13 @@
 #contact-panel h2 {
     font-size: 20px;
     font-weight: 400;
-    margin-bottom: 28px;
+    line-height: 20px;
+    margin-bottom: 30px;
 }
 
 #contact-info {
     padding-right: 36px;
+    min-width: 0;
 }
 
 #contact-info address {
@@ -38,6 +40,7 @@
 }
 
 #contact-form {
+    min-width: 0;
     border-left: 1px solid #e9e9e9;
     padding-left: 64px;
 }
@@ -85,13 +88,14 @@
     filter: none;
 }
 
-@media (max-width: 850px) {
+@media (min-width: 768px) and (max-width: 1199px) {
+    #contact-panel { width: calc(100% - 84px); max-width: none; }
+}
+
+@media (max-width: 991px) {
     #contact-panel {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: clamp(24px, 6vw, 50px);
-        margin-bottom: 55px;
-        max-width: 600px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 50px;
     }
 
     #contact-form, #contact-info {
@@ -99,5 +103,16 @@
         border: none;
     }
 
+    #contact-form { padding-left: 3px; }
+    #contact-info .social-links { margin-bottom: 0; }
+}
+
+@media (max-width: 767px) {
+    #contact-panel { margin-bottom: 120px; }
     .contact-map { height: 400px; }
+}
+
+@media (max-width: 479px) {
+    #contact-panel { padding: 40px; }
+    #contact-info .social-links { gap: 20px; }
 }

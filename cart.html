@@ -101,34 +101,36 @@
         </div>
         <section id="cart" class="container" aria-label="Shopping cart">
             <p class="empty-list" hidden>Your cart is empty. <a href="shop.html">Continue shopping</a></p>
-            <table aria-label="Cart products">
-                <thead>
-                    <tr>
-                        <th scope="col">#</th>
-                        <th scope="col">Image</th>
-                        <th scope="col">Product name</th>
-                        <th scope="col">Quantity</th>
-                        <th scope="col">Price</th>
-                        <th scope="col">Total</th>
-                        <th scope="col">Remove</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
+            <div class="table-scroll" role="region" aria-label="Scroll cart products" tabindex="0">
+                <table aria-label="Cart products">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Image</th>
+                            <th scope="col">Product name</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
             <template id="product-row">
                 <tr>
                     <td class="row-number"></td>
                     <td class="row-image"><a><img width="100" height="119" alt=""></a></td>
                     <td class="row-title"><a></a><small></small></td>
-                    <td data-label="Quantity">
+                    <td>
                         <div class="quantity">
                             <button class="icon" data-step="-1" aria-label="Decrease quantity">&#xf104;</button>
                             <input type="number" min="1" step="1" required aria-label="Quantity">
                             <button class="icon" data-step="1" aria-label="Increase quantity">&#xf105;</button>
                         </div>
                     </td>
-                    <td class="unit-price" data-label="Price"></td>
-                    <td class="line-total" data-label="Total"></td>
+                    <td class="unit-price"></td>
+                    <td class="line-total"></td>
                     <td class="row-remove"><button class="icon remove" aria-label="Remove">&#xf014;</button></td>
                 </tr>
             </template>

@@ -101,27 +101,29 @@
         </div>
         <section id="wishlist" class="container" aria-label="Wishlist">
             <p class="empty-list" hidden>Your wishlist is empty. <a href="shop.html">Continue shopping</a></p>
-            <table aria-label="Wishlist products">
-                <thead>
-                    <tr>
-                        <th scope="col">#</th>
-                        <th scope="col">Image</th>
-                        <th scope="col">Product name</th>
-                        <th scope="col">Stock status</th>
-                        <th scope="col">Price</th>
-                        <th scope="col">Add to cart</th>
-                        <th scope="col">Remove</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
+            <div class="table-scroll" role="region" aria-label="Scroll wishlist products" tabindex="0">
+                <table aria-label="Wishlist products">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Image</th>
+                            <th scope="col">Product name</th>
+                            <th scope="col">Stock status</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Add to cart</th>
+                            <th scope="col">Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
             <template id="product-row">
                 <tr>
                     <td class="row-number"></td>
                     <td class="row-image"><a><img width="100" height="119" alt=""></a></td>
                     <td class="row-title"><a></a></td>
-                    <td class="stock" data-label="Stock status">In stock</td>
-                    <td class="unit-price" data-label="Price"></td>
+                    <td class="stock">In stock</td>
+                    <td class="unit-price"></td>
                     <td><button class="button" data-move>Add to cart</button></td>
                     <td class="row-remove"><button class="icon remove" aria-label="Remove">&#xf014;</button></td>
                 </tr>
