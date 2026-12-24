@@ -1,0 +1,100 @@
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.list-dialog {
+    width: min(460px, 100% - 28px);
+    max-height: 85dvh;
+    color: var(--ink);
+    padding: clamp(18px, 4vw, 32px);
+    border-radius: 6px;
+    box-shadow: 0 12px 60px #0003;
+}
+
+.list-dialog::backdrop {
+    background: #16161680;
+}
+
+.dialog-header, .dialog-links, .item-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dialog-header {
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.close-dialog {
+    font-size: 28px;
+    padding: 4px;
+}
+
+.list-item {
+    display: grid;
+    grid-template-columns: 20% 1fr 28px;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid var(--shade);
+}
+
+.list-item img {
+    border-radius: 4px;
+}
+
+.item-buttons {
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.item-buttons button {
+    background: var(--paper);
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+.item-buttons button:disabled {
+    cursor: default;
+    color: #aaa;
+}
+
+.remove {
+    height: 40px;
+    font-size: 19px;
+}
+
+.list-total {
+    padding-top: 12px;
+    font-size: 18px;
+    border-top: 1px solid var(--shade);
+    font-weight: bold;
+    text-align: right;
+}
+
+.dialog-links {
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.list-notice:not(:empty) {
+    color: #547410;
+    margin-top: 16px;
+}
+
+.toast:not(:empty) {
+    position: fixed;
+    z-index: 20;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 12px 22px;
+    border-radius: 5px;
+    background: #242424;
+    color: white;
+    text-align: center;
+    pointer-events: none;
+}
