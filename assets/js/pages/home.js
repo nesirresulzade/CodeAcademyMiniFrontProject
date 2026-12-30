@@ -1,10 +1,12 @@
 const hero = document.getElementById("hero");
+const heroSlides = hero.querySelectorAll(".hero-slide");
 const reviews = document.getElementById("reviews");
 const reviewCards = reviews.querySelectorAll("figure");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-setupSlider(hero, index => {
-    hero.classList.toggle("second-slide", index === 1);
+setupSlider(hero, heroSlides, "Slide", (next, current) => {
+    heroSlides[current].classList.remove("is-active");
+    heroSlides[next].classList.add("is-active");
     if (reduceMotion.matches) return;
 
     // Alternate the entry direction of the heading, caption and link.
@@ -18,7 +20,7 @@ setupSlider(hero, index => {
     });
 });
 
-setupSlider(reviews, (next, current, direction) => {
+setupSlider(reviews, reviewCards, "Review", (next, current, direction) => {
     const outgoing = reviewCards[current];
     const incoming = reviewCards[next];
     reviewCards.forEach(card => {
@@ -38,7 +40,7 @@ setupSlider(reviews, (next, current, direction) => {
     ], options);
 });
 
-document.querySelector("#newsletter form").addEventListener("submit", event => {
+document.getElementById("newsletter-form").addEventListener("submit", event => {
     event.preventDefault();
     const email = event.currentTarget.elements.email.value;
     const message = "Please subscribe " + email + " to the Christmas newsletter.";

@@ -14,9 +14,10 @@
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/pages/saved-products.js"></script>
 </head>
-<body id="top">
+<body id="top" data-page="wishlist">
+    <!-- Shared layout: header -->
     <header id="site-header">
-        <div id="top-bar" class="container">
+        <div id="top-bar" class="container" data-module="SiteSettings">
             <div class="social-links">
                 <a href="https://www.facebook.com/" aria-label="Facebook"><span class="icon" aria-hidden="true">&#xf09a;</span></a>
                 <a href="https://twitter.com/" aria-label="Twitter"><span class="icon" aria-hidden="true">&#xf099;</span></a>
@@ -34,7 +35,7 @@
                     <span class="icon" aria-hidden="true">&#xf07a;</span>
                     <span data-cart-count>0</span>
                 </button>
-                <section id="mini-cart" aria-label="Shopping cart" inert>
+                <section id="mini-cart" data-module="Cart" aria-label="Shopping cart" inert>
                     <ul></ul>
                     <p>Total <span></span></p>
                     <a href="cart.html">Check out</a>
@@ -47,7 +48,7 @@
                 <button class="menu-toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
                     <span aria-hidden="true"></span>
                 </button>
-                <nav id="menu" aria-label="Main">
+                <nav id="menu" data-module="Navigation" aria-label="Main">
                     <div class="menu-items">
                         <a href="index.html">Home</a>
                         <div class="menu-group">
@@ -87,7 +88,7 @@
                 <button class="search-toggle" aria-label="Search products" aria-expanded="false" aria-controls="search">
                     <span class="search-icon" aria-hidden="true"></span>
                 </button>
-                <form role="search" id="search" action="shop.html" inert>
+                <form id="search" role="search" data-module="Product" action="shop.html" method="get" inert>
                     <input name="q" type="search" placeholder="Search..." aria-label="Product name" required>
                     <button aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
                 </form>
@@ -95,13 +96,15 @@
         </div>
     </header>
 
+    <!-- Page content -->
     <main id="main-content">
-        <div id="page-banner">
-            <h1>Wishlist</h1>
-        </div>
-        <section id="wishlist" class="container" aria-label="Wishlist">
+        <section id="page-banner" aria-labelledby="page-title">
+            <h1 id="page-title">Wishlist</h1>
+        </section>
+
+        <section id="wishlist" data-module="Wishlist" class="container" aria-label="Wishlist">
             <p class="empty-list" hidden>Your wishlist is empty. <a href="shop.html">Continue shopping</a></p>
-            <div class="table-scroll" role="region" aria-label="Scroll wishlist products" tabindex="0">
+            <section id="wishlist-items" class="table-scroll" aria-label="Scroll wishlist products" tabindex="0">
                 <table aria-label="Wishlist products">
                     <thead>
                         <tr>
@@ -116,7 +119,8 @@
                     </thead>
                     <tbody></tbody>
                 </table>
-            </div>
+            </section>
+
             <template id="product-row">
                 <tr>
                     <td class="row-number"></td>
@@ -131,14 +135,15 @@
         </section>
     </main>
 
+    <!-- Shared layout: footer -->
     <footer id="site-footer">
         <div id="footer-content" class="container">
-            <section id="about">
-                <h2><img src="assets/img/footer-logo.png" alt="Christ" width="113" height="60"></h2>
+            <section id="about" data-module="SiteSettings" aria-labelledby="about-title">
+                <h2 id="about-title"><img src="assets/img/footer-logo.png" alt="Christ" width="113" height="60"></h2>
                 <p>Christ is a Christmas gift shop for the whole family. Find festive candles, decorations and little surprises to put under the tree.</p>
             </section>
-            <section id="information">
-                <h2>Information</h2>
+            <section id="information" data-module="Navigation" aria-labelledby="information-title">
+                <h2 id="information-title">Information</h2>
                 <ul>
                     <li><a href="index.html#about">About us</a></li>
                     <li><a href="shop.html">Shop</a></li>
@@ -147,8 +152,8 @@
                     <li><a href="contact.html">Contact us</a></li>
                 </ul>
             </section>
-            <section id="categories">
-                <h2>Categories</h2>
+            <section id="categories" data-module="Category" aria-labelledby="categories-title">
+                <h2 id="categories-title">Categories</h2>
                 <ul>
                     <li><a href="shop.html?q=cap">Costumes</a></li>
                     <li><a href="shop.html?q=candle">Candles</a></li>
@@ -157,8 +162,8 @@
                     <li><a href="shop.html">Decorations</a></li>
                 </ul>
             </section>
-            <section id="footer-contact">
-                <h2>Contact Us</h2>
+            <section id="footer-contact" data-module="SiteSettings" aria-labelledby="footer-contact-title">
+                <h2 id="footer-contact-title">Contact Us</h2>
                 <address>
                     <p><strong>Address</strong> House 09, Road 3, Dhaka</p>
                     <p><strong>Phone</strong> <a href="tel:+9985478565">+99 854 785 65</a></p>
@@ -171,6 +176,7 @@
     </footer>
     <a class="back-top icon" href="#top" aria-label="Back to top" hidden>&#xf106;</a>
 
+    <!-- Shared dialogs and templates -->
     <dialog id="account-dialog" aria-labelledby="account-title">
         <form method="dialog">
             <button aria-label="Close">&times;</button>
