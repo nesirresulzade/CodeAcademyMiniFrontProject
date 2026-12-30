@@ -1,7 +1,8 @@
 const cartPage = document.getElementById("cart");
-const table = document.querySelector("main table");
+const listPage = cartPage || document.getElementById("wishlist");
+const table = listPage.querySelector("table");
 const rowTemplate = document.getElementById("product-row");
-const emptyList = document.querySelector(".empty-list");
+const emptyList = listPage.querySelector(".empty-list");
 
 function updateTotals() {
     table.querySelectorAll("tbody tr").forEach((row, index) => {

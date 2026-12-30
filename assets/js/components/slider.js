@@ -1,5 +1,14 @@
-function setupSlider(container, showSlide) {
-    const dots = container.querySelectorAll(".dots button");
+function setupSlider(container, slides, label, showSlide) {
+    if (slides.length < 2) return;
+
+    const dots = Array.from(slides, (_, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", label + " " + (index + 1));
+        button.setAttribute("aria-pressed", index === 0);
+        return button;
+    });
+    container.querySelector(".dots").replaceChildren(...dots);
     let current = 0;
     let dragStart = null;
 
